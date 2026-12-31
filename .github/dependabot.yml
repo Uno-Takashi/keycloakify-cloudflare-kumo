@@ -1,0 +1,33 @@
+version: 2
+
+# cooldown: a version becomes an update candidate only a day after it is published.
+updates:
+    - package-ecosystem: github-actions
+      directory: /
+      schedule: { interval: monthly }
+      cooldown: { default-days: 1 }
+      commit-message: { prefix: ci }
+    - package-ecosystem: npm
+      directory: /
+      schedule: { interval: monthly }
+      cooldown: { default-days: 1 }
+      commit-message: { prefix: build }
+      groups:
+          storybook: { patterns: ["storybook", "@storybook/*"] }
+          oxc: { patterns: ["oxlint", "oxfmt"] }
+      # A new major version of the component library is a new kit, not an update (docs/versioning.md). The list is the
+      # same in every theme of the family.
+      ignore:
+          - { dependency-name: "antd", update-types: ["version-update:semver-major"] }
+          - { dependency-name: "@ant-design/*", update-types: ["version-update:semver-major"] }
+          - { dependency-name: "@mantine/*", update-types: ["version-update:semver-major"] }
+          - { dependency-name: "bootstrap", update-types: ["version-update:semver-major"] }
+          - { dependency-name: "@chakra-ui/*", update-types: ["version-update:semver-major"] }
+          - { dependency-name: "daisyui", update-types: ["version-update:semver-major"] }
+          - { dependency-name: "basecoat-css", update-types: ["version-update:semver-major"] }
+          - { dependency-name: "@cloudflare/kumo", update-types: ["version-update:semver-major"] }
+    - package-ecosystem: devcontainers
+      directory: /
+      schedule: { interval: monthly }
+      cooldown: { default-days: 1 }
+      commit-message: { prefix: build }
