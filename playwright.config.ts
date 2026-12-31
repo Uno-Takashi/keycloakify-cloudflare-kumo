@@ -15,6 +15,8 @@ export default defineConfig({
     fullyParallel: true,
     forbidOnly: process.env["CI"] !== undefined,
     retries: process.env["CI"] !== undefined ? 1 : 0,
+    // With many more at once Firefox takes longer to draw a page than the tests wait. GitHub's runners have four cores.
+    workers: process.env["CI"] !== undefined ? 2 : 4,
     reporter: process.env["CI"] !== undefined ? [["github"], ["html", { open: "never" }]] : "list",
     use: {
         baseURL: `http://localhost:${keycloakPort}`,
