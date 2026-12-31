@@ -30,7 +30,7 @@
 ## Phase 5 — Hand-over
 
 - [x] T040 README, configuration, limits, compatibility, development
-- [ ] T041 CI workflow: written and started; done once a run on `main` has passed
+- [x] T041 CI workflow, passed on `main`
 - [ ] T042 Dev Container (not built yet)
 - [x] T043 GitHub repository
 - [ ] T044 First release — needs the owner's OK
