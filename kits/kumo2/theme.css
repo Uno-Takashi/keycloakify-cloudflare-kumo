@@ -1,0 +1,111 @@
+/*
+ * Tailwind CSS and Kumo, for this folder only: utility classes are written here and nowhere else, so nothing else is
+ * scanned for them, except the components of Kumo that the kit uses.
+ */
+
+/* Declared first: among `!important` rules the first layer wins, see the end of this file. */
+@layer kc-hidden, theme, base, components, utilities;
+
+@import "tailwindcss" source(none);
+@import "@cloudflare/kumo/styles/tailwind";
+
+@source "./";
+@source "./node_modules/@cloudflare/kumo/dist/chunks/{banner,button,dropdown,field,input,input-group,label,layer-card,link,table,text}-*.js";
+
+@theme {
+    --font-sans:
+        "Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+        "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+@layer base {
+    :root {
+        /* As on Cloudflare's own pages. */
+        letter-spacing: -0.01em;
+
+        /* Kumo's has 4:1 on the tint of its banner; this is the same hue at 5.3:1. Only the light scheme's: the rule
+           for the dark one is more specific. */
+        --text-color-kumo-warning: oklch(53% 0.128 57.5);
+    }
+
+    /* Languages that are not written in Inter keep the distance their own fonts were drawn with. */
+    :root:is(
+        :lang(ar),
+        :lang(fa),
+        :lang(he),
+        :lang(hi),
+        :lang(ja),
+        :lang(ka),
+        :lang(ko),
+        :lang(th),
+        :lang(zh)
+    ) {
+        letter-spacing: normal;
+    }
+
+    /*
+     * A link inside a text that Keycloak sends as HTML (messages, terms), which cannot be given a class. Tailwind's
+     * reset takes colour and underline away from it. The look is the one of Kumo's `Link`.
+     */
+    a:where(:not([class], [role])) {
+        @apply text-kumo-link decoration-[0.0625em] rounded-sm underline underline-offset-[0.15em] outline-none focus-visible:ring-2 focus-visible:ring-kumo-brand;
+    }
+
+    /*
+     * Kumo draws every frame as a shadow, and Windows' high contrast mode leaves shadows out. `!important`, because
+     * Kumo's own classes take the outline away.
+     */
+    @media (forced-colors: active) {
+        :is(
+            input:not([type="checkbox"], [type="radio"]),
+            select,
+            textarea,
+            button,
+            [data-slot="input-group"],
+            [data-kumo-component="LinkButton"],
+            [role="menu"]
+        ) {
+            outline: 1px solid !important;
+            outline-offset: -1px !important;
+        }
+
+        /* The field and its button stand in the frame of the group. */
+        [data-slot="input-group"] :is(input, button):not(:focus-visible) {
+            outline: none !important;
+        }
+
+        :is(input, select, textarea, button, a):focus-visible {
+            outline: 2px solid Highlight !important;
+        }
+    }
+}
+
+@layer utilities {
+    /*
+     * Identity providers, as on Cloudflare's login: three in a row, and one that is left over takes the full width.
+     * A name that does not fit into a third of the row gets the room it needs.
+     */
+    ul:has(> li > [data-kumo-component="LinkButton"]) {
+        flex-flow: row wrap;
+
+        > li {
+            flex: 1 1 calc((100% - 2 * --spacing(2)) / 3);
+            min-width: fit-content;
+
+            > a {
+                padding-inline: --spacing(3);
+            }
+        }
+    }
+}
+
+/*
+ * Tailwind's reset hides `[hidden]` with `!important`. Keycloak's scripts show a hidden form
+ * with `element.style.display = "block"`, which only works against the browser's own, weaker
+ * rule. This gives such an element its inline style back.
+ */
+@layer kc-hidden {
+    [hidden][style*="display: block"] {
+        display: block !important;
+    }
+}
