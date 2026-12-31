@@ -33,4 +33,4 @@
 - [x] T041 CI workflow, passed on `main`
 - [ ] T042 Dev Container (not built yet)
 - [x] T043 GitHub repository
-- [ ] T044 First release — needs the owner's OK
+- [x] T044 First release

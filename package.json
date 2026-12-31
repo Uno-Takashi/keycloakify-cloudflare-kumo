@@ -1,6 +1,6 @@
 {
     "name": "keycloakify-cloudflare-kumo",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "private": true,
     "description": "Keycloak login theme in the look of Cloudflare, built with Kumo and Keycloakify",
     "license": "MIT",
