@@ -1,6 +1,6 @@
 name: Release
 
-# Push a tag such as v0.1.0 (equal to "version" in package.json, with its section in CHANGELOG.md) to test the theme,
+# Push a tag such as v1.0.0 (equal to "version" in package.json, with its section in CHANGELOG.md) to test the theme,
 # build the jars and publish a GitHub release with them.
 on:
     push:
